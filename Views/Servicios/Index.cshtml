@@ -1,0 +1,91 @@
+@model IEnumerable<TecnoFix.Models.Servicio>
+
+@{
+    ViewData["Title"] = "Servicios";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Servicios técnicos</h1>
+        <p>Catálogo de reparaciones y mantenimiento.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Nuevo servicio
+    </a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="panel-card">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Servicio</th>
+                    <th>Descripción</th>
+                    <th>Precio (Bs)</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var servicio in Model)
+                {
+                    <tr>
+                        <td>@servicio.Id</td>
+
+                        <td>
+                            <strong>@servicio.Nombre</strong>
+                        </td>
+
+                        <td>@servicio.Descripcion</td>
+
+                        <td>
+                            Bs. @servicio.Precio.ToString("N2")
+                        </td>
+
+                        <td>
+                            @if (servicio.Activo)
+                            {
+                                <span class="badge bg-success">
+                                    Activo
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Inactivo
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5"
+                            class="text-center text-muted py-4">
+                            No existen servicios registrados.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

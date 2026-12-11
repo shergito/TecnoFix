@@ -29,8 +29,10 @@ public class OrdenServicio
         = EstadoOrden.Pendiente;
 
     // Precision financiera - ODS 8
-    [Range(typeof(decimal), "0", "999999.99")]
-    public decimal Total { get; set; }
+    [Range(typeof(decimal), "0", "999999.99",
+    ParseLimitsInInvariantCulture = true,
+    ErrorMessage = "Ingrese un total valido.")]
+public decimal Total { get; set; }
 
     public virtual ICollection<DetalleOrden> Detalles { get; set; }
         = new HashSet<DetalleOrden>();

@@ -1,8 +1,119 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TecnoFix.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="page-heading">
+
+    <div>
+        <h1>Bienvenido a TecnoFix</h1>
+
+        <p>
+            Sistema web de gestión de servicios técnicos.
+        </p>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+
+            <i class="bi bi-people"></i>
+
+            <h2>@Model.TotalClientes</h2>
+
+            <p>Clientes registrados</p>
+
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+
+            <i class="bi bi-tools"></i>
+
+            <h2>@Model.TotalServicios</h2>
+
+            <p>Servicios técnicos</p>
+
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+
+            <i class="bi bi-laptop"></i>
+
+            <h2>@Model.TotalEquipos</h2>
+
+            <p>Equipos registrados</p>
+
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+
+            <i class="bi bi-clipboard-check"></i>
+
+            <h2>@Model.TotalOrdenes</h2>
+
+            <p>Órdenes de servicio</p>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="panel-card mb-4">
+
+    <h4>Accesos rápidos</h4>
+
+    <p class="text-muted">
+        Administra los módulos disponibles del sistema.
+    </p>
+
+    <div class="d-flex flex-wrap gap-3">
+
+        <a asp-controller="Clientes"
+           asp-action="Create"
+           class="btn btn-primary">
+
+            <i class="bi bi-person-plus"></i>
+            Registrar cliente
+
+        </a>
+
+        <a asp-controller="Servicios"
+           asp-action="Create"
+           class="btn btn-outline-primary">
+
+            <i class="bi bi-plus-circle"></i>
+            Registrar servicio
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="panel-card">
+
+    <h4>Acerca de TecnoFix</h4>
+
+    <p>
+        Plataforma tecnológica orientada a la gestión
+        de clientes, equipos electrónicos y servicios
+        de reparación y mantenimiento.
+    </p>
+
+    <p class="text-muted mb-0">
+        Proyecto académico desarrollado por Tech Solutions
+        aplicando ASP.NET Core MVC, PostgreSQL,
+        Entity Framework Core y el patrón Repository.
+    </p>
+
 </div>

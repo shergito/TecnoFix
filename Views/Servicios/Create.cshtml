@@ -1,0 +1,87 @@
+@model TecnoFix.Models.Servicio
+
+@{
+    ViewData["Title"] = "Nuevo servicio";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Registrar servicio</h1>
+        <p>Agrega un servicio al catálogo de TecnoFix.</p>
+    </div>
+</div>
+
+<div class="panel-card form-card">
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label">
+                Nombre del servicio
+            </label>
+
+            <input asp-for="Nombre"
+                   class="form-control"
+                   placeholder="Ej. Mantenimiento de laptop" />
+
+            <span asp-validation-for="Nombre"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Descripcion" class="form-label">
+                Descripción
+            </label>
+
+            <textarea asp-for="Descripcion"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Descripcion"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Precio" class="form-label">
+                Precio en bolivianos
+            </label>
+
+            <input asp-for="Precio"
+                   type="number"
+                   step="0.01"
+                   min="0"
+                   class="form-control" />
+
+            <span asp-validation-for="Precio"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="Activo"
+                   class="form-check-input" />
+
+            <label asp-for="Activo"
+                   class="form-check-label">
+                Servicio activo
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Guardar servicio
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

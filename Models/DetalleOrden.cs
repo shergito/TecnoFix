@@ -20,8 +20,10 @@ public class DetalleOrden
     public int Cantidad { get; set; } = 1;
 
     // Precision financiera - ODS 8
-    [Range(typeof(decimal), "0", "99999.99")]
-    public decimal PrecioUnitario { get; set; }
+    [Range(typeof(decimal), "0", "99999.99",
+    ParseLimitsInInvariantCulture = true,
+    ErrorMessage = "Ingrese un precio unitario valido.")]
+public decimal PrecioUnitario { get; set; }
 
     [NotMapped]
     public decimal Subtotal => Cantidad * PrecioUnitario;

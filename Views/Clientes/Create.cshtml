@@ -1,0 +1,93 @@
+@model TecnoFix.Models.Cliente
+
+@{
+    ViewData["Title"] = "Nuevo cliente";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Registrar cliente</h1>
+        <p>Completa los datos del nuevo cliente.</p>
+    </div>
+</div>
+
+<div class="panel-card form-card">
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Nombre"
+                   class="form-label">
+                Nombre completo
+            </label>
+
+            <input asp-for="Nombre"
+                   class="form-control"
+                   placeholder="Ej. Carlos Pérez" />
+
+            <span asp-validation-for="Nombre"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telefono"
+                   class="form-label">
+                Teléfono
+            </label>
+
+            <input asp-for="Telefono"
+                   class="form-control"
+                   placeholder="Ej. 72900001" />
+
+            <span asp-validation-for="Telefono"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Correo"
+                   class="form-label">
+                Correo electrónico
+            </label>
+
+            <input asp-for="Correo"
+                   class="form-control"
+                   placeholder="cliente@ejemplo.com" />
+
+            <span asp-validation-for="Correo"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Direccion"
+                   class="form-label">
+                Dirección
+            </label>
+
+            <input asp-for="Direccion"
+                   class="form-control"
+                   placeholder="Barrio o domicilio" />
+
+            <span asp-validation-for="Direccion"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Guardar cliente
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
