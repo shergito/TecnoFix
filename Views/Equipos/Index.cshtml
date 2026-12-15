@@ -1,0 +1,170 @@
+@model IEnumerable<TecnoFix.Models.EquipoListadoDto>
+
+@{
+    ViewData["Title"] = "Equipos";
+}
+
+<div class="page-heading mb-4">
+
+    <div>
+
+        <h1>Gestión de equipos</h1>
+
+        <p class="text-muted">
+
+            Dispositivos registrados en TecnoFix.
+
+        </p>
+
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        <i class="bi bi-plus-circle"></i>
+
+        Nuevo equipo
+
+    </a>
+
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success
+                alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        @TempData["Mensaje"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+}
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <i class="bi bi-laptop fs-2 text-primary">
+            </i>
+
+            <div>
+
+                <h3 class="mb-0">@Model.Count()</h3>
+
+                <span class="text-muted">
+                    Equipos registrados
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            Listado de dispositivos
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover
+                          align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Equipo</th>
+
+                        <th>Marca</th>
+
+                        <th>Modelo</th>
+
+                        <th>Número de serie</th>
+
+                        <th>Propietario</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var equipo in Model)
+                    {
+                        <tr>
+
+                            <td>#@equipo.Id</td>
+
+                            <td>
+
+                                <span class="badge
+                                    bg-primary">
+
+                                    @equipo.Tipo
+
+                                </span>
+
+                            </td>
+
+                            <td>@equipo.Marca</td>
+
+                            <td>@equipo.Modelo</td>
+
+                            <td>@equipo.NumeroSerie</td>
+
+                            <td>
+
+                                <i class="bi bi-person">
+                                </i>
+
+                                @equipo.Cliente
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center
+                                       text-muted py-5">
+
+                                No existen equipos
+                                registrados.
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

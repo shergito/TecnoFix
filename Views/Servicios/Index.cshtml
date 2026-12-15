@@ -1,17 +1,18 @@
-@model IEnumerable<TecnoFix.Models.Servicio>
+@model TecnoFix.Models.ServicioFiltroViewModel
 
 @{
-    ViewData["Title"] = "Servicios";
+    ViewData["Title"] = "Servicios tecnicos";
 }
 
 <div class="page-heading">
     <div>
         <h1>Servicios técnicos</h1>
-        <p>Catálogo de reparaciones y mantenimiento.</p>
+        <p>Catálogo y búsqueda avanzada de servicios.</p>
     </div>
 
     <a asp-action="Create" class="btn btn-primary">
-        + Nuevo servicio
+        <i class="bi bi-plus-circle"></i>
+        Nuevo servicio
     </a>
 </div>
 
@@ -22,7 +23,119 @@
     </div>
 }
 
+<div class="panel-card mb-4">
+
+    <h4 class="mb-3">
+        <i class="bi bi-funnel"></i>
+        Filtros de búsqueda
+    </h4>
+
+    <form asp-action="Index" method="get">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">
+                    Buscar servicio
+                </label>
+
+                <input asp-for="Buscar"
+                       class="form-control"
+                       placeholder="Nombre del servicio" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">
+                    Precio mínimo
+                </label>
+
+                <input asp-for="PrecioMinimo"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">
+                    Precio máximo
+                </label>
+
+                <input asp-for="PrecioMaximo"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Estado</label>
+
+                <select asp-for="Activo"
+                        class="form-select">
+
+                    <option value="">Todos</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">
+                    Ordenar por
+                </label>
+
+                <select asp-for="Orden"
+                        class="form-select">
+
+                    <option value="nombre">
+                        Nombre
+                    </option>
+
+                    <option value="precio_asc">
+                        Menor precio
+                    </option>
+
+                    <option value="precio_desc">
+                        Mayor precio
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-12">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-search"></i>
+                    Buscar
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Limpiar filtros
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
 <div class="panel-card">
+
+    <h5 class="mb-3">
+        Resultados encontrados:
+        @Model.TotalRegistros
+    </h5>
 
     <div class="table-responsive">
 
@@ -33,14 +146,14 @@
                     <th>ID</th>
                     <th>Servicio</th>
                     <th>Descripción</th>
-                    <th>Precio (Bs)</th>
+                    <th>Precio</th>
                     <th>Estado</th>
                 </tr>
             </thead>
 
             <tbody>
 
-                @foreach (var servicio in Model)
+                @foreach (var servicio in Model.Servicios)
                 {
                     <tr>
                         <td>@servicio.Id</td>
@@ -72,12 +185,12 @@
                     </tr>
                 }
 
-                @if (!Model.Any())
+                @if (!Model.Servicios.Any())
                 {
                     <tr>
                         <td colspan="5"
                             class="text-center text-muted py-4">
-                            No existen servicios registrados.
+                            No se encontraron resultados.
                         </td>
                     </tr>
                 }
@@ -87,5 +200,34 @@
         </table>
 
     </div>
+
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            @for (int i = 1; i <= Model.TotalPaginas; i++)
+            {
+                <li class="page-item
+                    @(i == Model.Pagina ? "active" : "")">
+
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-Pagina="@i"
+                       asp-route-Buscar="@Model.Buscar"
+                       asp-route-PrecioMinimo="@Model.PrecioMinimo"
+                       asp-route-PrecioMaximo="@Model.PrecioMaximo"
+                       asp-route-Activo="@Model.Activo"
+                       asp-route-Orden="@Model.Orden">
+
+                        @i
+
+                    </a>
+
+                </li>
+            }
+
+        </ul>
+
+    </nav>
 
 </div>

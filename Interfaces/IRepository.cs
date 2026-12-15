@@ -13,4 +13,7 @@ public interface IRepository<T> where T : class
     void Remove(T entity);
 
     Task<bool> SaveChangesAsync();
+
+    // Nueva operacion optimizada
+    Task<int> CountAsync();
 }

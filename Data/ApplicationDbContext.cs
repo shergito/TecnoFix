@@ -74,5 +74,136 @@ public class ApplicationDbContext
                 property.SetScale(2);
             }
         }
+        // ACTIVIDAD: Data Seeding
+
+modelBuilder.Entity<Servicio>().HasData(
+
+    new Servicio
+    {
+        Id = -1,
+        Nombre = "Formateo de computadora",
+        Descripcion = "Formateo e instalacion del sistema",
+        Precio = 100.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -2,
+        Nombre = "Mantenimiento de laptop",
+        Descripcion = "Limpieza y mantenimiento preventivo",
+        Precio = 150.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -3,
+        Nombre = "Diagnostico de celular",
+        Descripcion = "Revision de fallas del dispositivo",
+        Precio = 50.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -4,
+        Nombre = "Reparacion de placa electronica",
+        Descripcion = "Reparacion de componentes",
+        Precio = 250.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -5,
+        Nombre = "Instalacion de programas",
+        Descripcion = "Instalacion de software",
+        Precio = 60.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -6,
+        Nombre = "Mantenimiento de Smart TV",
+        Descripcion = "Revision y mantenimiento general",
+        Precio = 180.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -7,
+        Nombre = "Cambio de pantalla de celular",
+        Descripcion = "Sustitucion de pantalla",
+        Precio = 350.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -8,
+        Nombre = "Recuperacion de archivos",
+        Descripcion = "Recuperacion de informacion",
+        Precio = 120.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -9,
+        Nombre = "Limpieza interna de computadora",
+        Descripcion = "Limpieza de componentes internos",
+        Precio = 70.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -10,
+        Nombre = "Configuracion de redes WiFi",
+        Descripcion = "Instalacion y configuracion de redes",
+        Precio = 90.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -11,
+        Nombre = "Cambio de disco duro",
+        Descripcion = "Instalacion de almacenamiento",
+        Precio = 200.00m,
+        Activo = true
+    },
+
+    new Servicio
+    {
+        Id = -12,
+        Nombre = "Reparacion de impresoras",
+        Descripcion = "Diagnostico y reparacion",
+        Precio = 130.00m,
+        Activo = false
+    }
+);
+// Indices para optimizar consultas LINQ
+
+modelBuilder.Entity<Servicio>()
+    .HasIndex(s => s.Nombre);
+
+modelBuilder.Entity<Servicio>()
+    .HasIndex(s => s.Precio);
+
+modelBuilder.Entity<Servicio>()
+    .HasIndex(s => new { s.Activo, s.Precio });
+
+modelBuilder.Entity<Cliente>()
+    .HasIndex(c => c.Nombre);
+
+modelBuilder.Entity<OrdenServicio>()
+    .HasIndex(o => o.Estado);
+
+modelBuilder.Entity<OrdenServicio>()
+    .HasIndex(o => o.FechaIngreso);
     }
 }

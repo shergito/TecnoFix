@@ -24,6 +24,76 @@
 </head>
 
 <body>
+<nav class="navbar navbar-dark bg-dark
+            d-md-none mb-3">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand"
+           asp-controller="Home"
+           asp-action="Index">
+
+            <i class="bi bi-tools"></i>
+
+            TecnoFix
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuMovil"
+                aria-controls="menuMovil"
+                aria-expanded="false"
+                aria-label="Abrir menu">
+
+            <span class="navbar-toggler-icon">
+            </span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menuMovil">
+
+            <div class="navbar-nav">
+
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Inicio
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Clientes"
+                   asp-action="Index">
+                    Clientes
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Servicios"
+                   asp-action="Index">
+                    Servicios
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Equipos"
+                   asp-action="Index">
+                    Equipos
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Reportes"
+                   asp-action="Index">
+                    Reportes
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
 
     <aside class="sidebar">
 
@@ -57,20 +127,27 @@
                 Servicios
             </a>
 
-            <span class="menu-disabled">
-                <i class="bi bi-laptop"></i>
-                Equipos
-            </span>
+            <a asp-controller="Equipos"
+   asp-action="Index">
+
+    <i class="bi bi-laptop"></i>
+
+    Equipos
+
+</a>
 
             <span class="menu-disabled">
                 <i class="bi bi-clipboard-check"></i>
                 Órdenes
             </span>
 
-            <span class="menu-disabled">
-                <i class="bi bi-bar-chart"></i>
-                Reportes
-            </span>
+            <a asp-controller="Reportes"
+   asp-action="Index">
+
+    <i class="bi bi-bar-chart"></i>
+    Reportes
+
+</a>
 
         </nav>
 
@@ -115,6 +192,9 @@
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
     </script>
+
+    <script src="~/js/site.js" asp-append-version="true">
+</script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

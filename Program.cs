@@ -24,11 +24,26 @@ builder.Services.AddDbContext<ApplicationDbContext>(
         builder.Configuration.GetConnectionString(
             "DefaultConnection")));
 
-// ACTIVIDAD 6: Patron Repository
-// Inyeccion de dependencias - Principio DIP
+// Repositorio generico
+
 builder.Services.AddScoped(
     typeof(IRepository<>),
     typeof(Repository<>));
+
+// Repositorios especializados
+
+builder.Services.AddScoped<
+    IServicioRepository,
+    ServicioRepository>();
+
+builder.Services.AddScoped<
+    IReporteRepository,
+    ReporteRepository>();
+    
+    builder.Services.AddScoped<
+    IEquipoRepository,
+    EquipoRepository>();
+    
 
 // Configuracion de Identity
 builder.Services
@@ -40,6 +55,18 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 var app = builder.Build();
+// Poblado de datos de demostracion
+
+if (app.Environment.IsDevelopment() &&
+    app.Configuration.GetValue<bool>("SeedDemoData"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var context = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    await DataSeeder.SeedAsync(context);
+}
 
 if (!app.Environment.IsDevelopment())
 {

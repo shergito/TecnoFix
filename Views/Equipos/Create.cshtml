@@ -1,0 +1,242 @@
+@model TecnoFix.Models.EquipoRegistroViewModel
+
+@{
+    ViewData["Title"] = "Registrar equipo";
+}
+
+<div class="container-fluid px-0">
+
+    <div class="page-heading mb-4">
+
+        <div>
+            <h1>Registrar nuevo equipo</h1>
+
+            <p class="text-muted">
+                Complete los datos del dispositivo.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Volver
+
+        </a>
+
+    </div>
+
+    <form asp-controller="Equipos"
+          asp-action="Create"
+          method="post"
+          class="card border-0 shadow-sm p-3 p-md-4">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <!-- DATOS DEL CLIENTE -->
+
+        <h5 class="form-section-title">
+
+            <i class="bi bi-person-circle"></i>
+
+            Información del propietario
+
+        </h5>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12">
+
+                <label asp-for="ClienteId"
+                       class="form-label">
+                </label>
+
+                <span class="text-danger">*</span>
+
+                <select asp-for="ClienteId"
+                        asp-items="ViewBag.Clientes"
+                        class="form-select">
+
+                    <option value="">
+                        Seleccione un cliente
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="ClienteId"
+                      class="text-danger">
+                </span>
+
+                <div class="form-text">
+
+                    Si el cliente no está registrado,
+
+                    <a asp-controller="Clientes"
+                       asp-action="Create">
+
+                        regístrelo aquí.
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DATOS DEL EQUIPO -->
+
+        <h5 class="form-section-title">
+
+            <i class="bi bi-laptop"></i>
+
+            Información del equipo
+
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-md-6">
+
+                <label asp-for="Tipo"
+                       class="form-label">
+                </label>
+
+                <span class="text-danger">*</span>
+
+                <select asp-for="Tipo"
+                        class="form-select">
+
+                    <option value="">
+                        Seleccione un tipo
+                    </option>
+
+                    <option>Laptop</option>
+
+                    <option>Computadora</option>
+
+                    <option>Celular</option>
+
+                    <option>Tablet</option>
+
+                    <option>Televisor</option>
+
+                    <option>Impresora</option>
+
+                    <option>Consola</option>
+
+                    <option>Otro</option>
+
+                </select>
+
+                <span asp-validation-for="Tipo"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <label asp-for="Marca"
+                       class="form-label">
+                </label>
+
+                <span class="text-danger">*</span>
+
+                <input asp-for="Marca"
+                       class="form-control"
+                       placeholder="Ej. HP, Samsung, LG" />
+
+                <span asp-validation-for="Marca"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <label asp-for="Modelo"
+                       class="form-label">
+                </label>
+
+                <span class="text-danger">*</span>
+
+                <input asp-for="Modelo"
+                       class="form-control"
+                       placeholder="Ej. Pavilion 15" />
+
+                <span asp-validation-for="Modelo"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <label asp-for="NumeroSerie"
+                       class="form-label">
+                </label>
+
+                <input asp-for="NumeroSerie"
+                       class="form-control"
+                       placeholder="Ej. HP-2026-001" />
+
+                <span asp-validation-for="NumeroSerie"
+                      class="text-danger">
+                </span>
+
+                <div class="form-text">
+                    Campo opcional.
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="my-4" />
+
+        <p class="small text-muted">
+
+            <span class="text-danger">*</span>
+
+            Campos obligatorios.
+
+        </p>
+
+        <div class="d-grid d-md-flex
+                    justify-content-md-end gap-2">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-x-circle"></i>
+
+                Cancelar
+
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-save"></i>
+
+                Guardar equipo
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+
+}

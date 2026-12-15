@@ -1,0 +1,161 @@
+@model TecnoFix.Models.ReporteViewModel
+
+@{
+    ViewData["Title"] = "Reportes";
+
+    var totalOrdenes =
+        Model.Resumen.Sum(r => r.Cantidad);
+
+    var totalImportes =
+        Model.Resumen
+            .Where(r => r.Estado !=
+                TecnoFix.Models.EstadoOrden.Cancelado)
+            .Sum(r => r.Total);
+
+    var totalEntregado =
+        Model.Resumen
+            .Where(r => r.Estado ==
+                TecnoFix.Models.EstadoOrden.Entregado)
+            .Sum(r => r.Total);
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Reportes y estadísticas</h1>
+        <p>Información de las órdenes de servicio.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+
+            <i class="bi bi-clipboard-check"></i>
+
+            <h2>@totalOrdenes</h2>
+
+            <p>Total de órdenes</p>
+
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+
+            <i class="bi bi-cash-stack"></i>
+
+            <h2>Bs. @totalImportes.ToString("N2")</h2>
+
+            <p>Valor de órdenes no canceladas</p>
+
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+
+            <i class="bi bi-check-circle"></i>
+
+            <h2>Bs. @totalEntregado.ToString("N2")</h2>
+
+            <p>Valor de órdenes entregadas</p>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="panel-card mb-4">
+
+    <h4>Resumen por estado de reparación</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Estado</th>
+                    <th>Cantidad</th>
+                    <th>Total (Bs)</th>
+                    <th>Promedio (Bs)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.Resumen)
+                {
+                    <tr>
+                        <td>@item.Estado</td>
+                        <td>@item.Cantidad</td>
+                        <td>@item.Total.ToString("N2")</td>
+                        <td>@item.Promedio.ToString("N2")</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div class="panel-card">
+
+    <h4>Clientes con reparaciones pendientes</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Equipo</th>
+                    <th>Marca</th>
+                    <th>Problema</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var cliente in Model.ClientesPendientes)
+                {
+                    @foreach (var equipo in cliente.Equipos)
+                    {
+                        @foreach (var orden in equipo.Ordenes)
+                        {
+                            <tr>
+                                <td>@cliente.Nombre</td>
+                                <td>@equipo.Tipo</td>
+                                <td>@equipo.Marca</td>
+                                <td>@orden.ProblemaReportado</td>
+                                <td>
+                                    Bs. @orden.Total.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+
+                @if (!Model.ClientesPendientes.Any())
+                {
+                    <tr>
+                        <td colspan="5"
+                            class="text-center text-muted">
+                            No existen órdenes pendientes.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

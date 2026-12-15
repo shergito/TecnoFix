@@ -8,13 +8,13 @@ namespace TecnoFix.Controllers;
 public class HomeController : Controller
 {
     private readonly IRepository<Cliente> _clientes;
-    private readonly IRepository<Servicio> _servicios;
+    private readonly IServicioRepository _servicios;
     private readonly IRepository<Equipo> _equipos;
     private readonly IRepository<OrdenServicio> _ordenes;
 
     public HomeController(
         IRepository<Cliente> clientes,
-        IRepository<Servicio> servicios,
+        IServicioRepository servicios,
         IRepository<Equipo> equipos,
         IRepository<OrdenServicio> ordenes)
     {
@@ -26,17 +26,12 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var clientes = await _clientes.GetAllAsync();
-        var servicios = await _servicios.GetAllAsync();
-        var equipos = await _equipos.GetAllAsync();
-        var ordenes = await _ordenes.GetAllAsync();
-
         var modelo = new DashboardViewModel
         {
-            TotalClientes = clientes.Count(),
-            TotalServicios = servicios.Count(),
-            TotalEquipos = equipos.Count(),
-            TotalOrdenes = ordenes.Count()
+            TotalClientes = await _clientes.CountAsync(),
+            TotalServicios = await _servicios.ContarActivosAsync(),
+            TotalEquipos = await _equipos.CountAsync(),
+            TotalOrdenes = await _ordenes.CountAsync()
         };
 
         return View(modelo);

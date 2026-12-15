@@ -6,25 +6,49 @@ namespace TecnoFix.Controllers;
 
 public class ServiciosController : Controller
 {
-    private readonly IRepository<Servicio> _repository;
+    private readonly IServicioRepository _repository;
 
     public ServiciosController(
-        IRepository<Servicio> repository)
+        IServicioRepository repository)
     {
         _repository = repository;
     }
 
-    public async Task<IActionResult> Index()
-    {
-        var servicios = await _repository.GetAllAsync();
+    // Listado con filtros avanzados
 
-        return View(servicios);
+    public async Task<IActionResult> Index(
+        ServicioFiltroViewModel filtro)
+    {
+        if (filtro.PrecioMinimo < 0 ||
+            filtro.PrecioMaximo < 0)
+        {
+            ModelState.AddModelError(
+                "", "Los precios no pueden ser negativos.");
+        }
+
+        if (filtro.PrecioMinimo.HasValue &&
+            filtro.PrecioMaximo.HasValue &&
+            filtro.PrecioMinimo > filtro.PrecioMaximo)
+        {
+            ModelState.AddModelError(
+                "", "El precio minimo no puede superar al maximo.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(filtro);
+        }
+
+        var resultado =
+            await _repository.FiltrarAsync(filtro);
+
+        return View(resultado);
     }
 
     [HttpGet]
     public IActionResult Create()
     {
-        return View();
+        return View(new Servicio());
     }
 
     [HttpPost]

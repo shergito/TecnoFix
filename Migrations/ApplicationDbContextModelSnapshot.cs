@@ -255,6 +255,8 @@ namespace TecnoFix.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Nombre");
+
                     b.ToTable("Clientes");
                 });
 
@@ -365,6 +367,10 @@ namespace TecnoFix.Migrations
 
                     b.HasIndex("EquipoId");
 
+                    b.HasIndex("Estado");
+
+                    b.HasIndex("FechaIngreso");
+
                     b.HasIndex("TecnicoId");
 
                     b.ToTable("OrdenesServicio");
@@ -396,7 +402,111 @@ namespace TecnoFix.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Nombre");
+
+                    b.HasIndex("Precio");
+
+                    b.HasIndex("Activo", "Precio");
+
                     b.ToTable("Servicios");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = -1,
+                            Activo = true,
+                            Descripcion = "Formateo e instalacion del sistema",
+                            Nombre = "Formateo de computadora",
+                            Precio = 100.00m
+                        },
+                        new
+                        {
+                            Id = -2,
+                            Activo = true,
+                            Descripcion = "Limpieza y mantenimiento preventivo",
+                            Nombre = "Mantenimiento de laptop",
+                            Precio = 150.00m
+                        },
+                        new
+                        {
+                            Id = -3,
+                            Activo = true,
+                            Descripcion = "Revision de fallas del dispositivo",
+                            Nombre = "Diagnostico de celular",
+                            Precio = 50.00m
+                        },
+                        new
+                        {
+                            Id = -4,
+                            Activo = true,
+                            Descripcion = "Reparacion de componentes",
+                            Nombre = "Reparacion de placa electronica",
+                            Precio = 250.00m
+                        },
+                        new
+                        {
+                            Id = -5,
+                            Activo = true,
+                            Descripcion = "Instalacion de software",
+                            Nombre = "Instalacion de programas",
+                            Precio = 60.00m
+                        },
+                        new
+                        {
+                            Id = -6,
+                            Activo = true,
+                            Descripcion = "Revision y mantenimiento general",
+                            Nombre = "Mantenimiento de Smart TV",
+                            Precio = 180.00m
+                        },
+                        new
+                        {
+                            Id = -7,
+                            Activo = true,
+                            Descripcion = "Sustitucion de pantalla",
+                            Nombre = "Cambio de pantalla de celular",
+                            Precio = 350.00m
+                        },
+                        new
+                        {
+                            Id = -8,
+                            Activo = true,
+                            Descripcion = "Recuperacion de informacion",
+                            Nombre = "Recuperacion de archivos",
+                            Precio = 120.00m
+                        },
+                        new
+                        {
+                            Id = -9,
+                            Activo = true,
+                            Descripcion = "Limpieza de componentes internos",
+                            Nombre = "Limpieza interna de computadora",
+                            Precio = 70.00m
+                        },
+                        new
+                        {
+                            Id = -10,
+                            Activo = true,
+                            Descripcion = "Instalacion y configuracion de redes",
+                            Nombre = "Configuracion de redes WiFi",
+                            Precio = 90.00m
+                        },
+                        new
+                        {
+                            Id = -11,
+                            Activo = true,
+                            Descripcion = "Instalacion de almacenamiento",
+                            Nombre = "Cambio de disco duro",
+                            Precio = 200.00m
+                        },
+                        new
+                        {
+                            Id = -12,
+                            Activo = false,
+                            Descripcion = "Diagnostico y reparacion",
+                            Nombre = "Reparacion de impresoras",
+                            Precio = 130.00m
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
