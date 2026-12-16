@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-
+﻿
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -24,78 +24,86 @@
 </head>
 
 <body>
-<nav class="navbar navbar-dark bg-dark
-            d-md-none mb-3">
 
-    <div class="container-fluid">
+    <!-- MENU PARA CELULARES -->
 
-        <a class="navbar-brand"
-           asp-controller="Home"
-           asp-action="Index">
+    <nav class="navbar navbar-dark mobile-navbar d-lg-none">
 
-            <i class="bi bi-tools"></i>
+        <div class="container-fluid">
 
-            TecnoFix
+            <a class="navbar-brand"
+               asp-controller="Home"
+               asp-action="Index">
 
-        </a>
+                <i class="bi bi-tools"></i>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuMovil"
-                aria-controls="menuMovil"
-                aria-expanded="false"
-                aria-label="Abrir menu">
+                TecnoFix
 
-            <span class="navbar-toggler-icon">
-            </span>
+            </a>
 
-        </button>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuMovil"
+                    aria-controls="menuMovil"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
 
-        <div class="collapse navbar-collapse"
-             id="menuMovil">
+                <span class="navbar-toggler-icon"></span>
 
-            <div class="navbar-nav">
+            </button>
 
-                <a class="nav-link"
-                   asp-controller="Home"
-                   asp-action="Index">
-                    Inicio
-                </a>
+            <div class="collapse navbar-collapse"
+                 id="menuMovil">
 
-                <a class="nav-link"
-                   asp-controller="Clientes"
-                   asp-action="Index">
-                    Clientes
-                </a>
+                <div class="navbar-nav py-3">
 
-                <a class="nav-link"
-                   asp-controller="Servicios"
-                   asp-action="Index">
-                    Servicios
-                </a>
+                    <a class="nav-link"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        <i class="bi bi-speedometer2"></i>
+                        Inicio
+                    </a>
 
-                <a class="nav-link"
-                   asp-controller="Equipos"
-                   asp-action="Index">
-                    Equipos
-                </a>
+                    <a class="nav-link"
+                       asp-controller="Clientes"
+                       asp-action="Index">
+                        <i class="bi bi-people"></i>
+                        Clientes
+                    </a>
 
-                <a class="nav-link"
-                   asp-controller="Reportes"
-                   asp-action="Index">
-                    Reportes
-                </a>
+                    <a class="nav-link"
+                       asp-controller="Servicios"
+                       asp-action="Index">
+                        <i class="bi bi-tools"></i>
+                        Servicios
+                    </a>
+
+                    <a class="nav-link"
+                       asp-controller="Equipos"
+                       asp-action="Index">
+                        <i class="bi bi-laptop"></i>
+                        Equipos
+                    </a>
+
+                    <a class="nav-link"
+                       asp-controller="Reportes"
+                       asp-action="Index">
+                        <i class="bi bi-bar-chart"></i>
+                        Reportes
+                    </a>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+    </nav>
 
-</nav>
+    <!-- MENU LATERAL PARA COMPUTADORAS -->
 
-    <aside class="sidebar">
+    <aside class="sidebar d-none d-lg-flex">
 
         <div class="brand">
 
@@ -108,33 +116,35 @@
 
         </div>
 
-        <p class="menu-title">MENÚ PRINCIPAL</p>
+        <p class="menu-title">
+            MENÚ PRINCIPAL
+        </p>
 
         <nav class="sidebar-menu">
 
-            <a asp-controller="Home" asp-action="Index">
+            <a asp-controller="Home"
+               asp-action="Index">
                 <i class="bi bi-speedometer2"></i>
                 Inicio
             </a>
 
-            <a asp-controller="Clientes" asp-action="Index">
+            <a asp-controller="Clientes"
+               asp-action="Index">
                 <i class="bi bi-people"></i>
                 Clientes
             </a>
 
-            <a asp-controller="Servicios" asp-action="Index">
+            <a asp-controller="Servicios"
+               asp-action="Index">
                 <i class="bi bi-tools"></i>
                 Servicios
             </a>
 
             <a asp-controller="Equipos"
-   asp-action="Index">
-
-    <i class="bi bi-laptop"></i>
-
-    Equipos
-
-</a>
+               asp-action="Index">
+                <i class="bi bi-laptop"></i>
+                Equipos
+            </a>
 
             <span class="menu-disabled">
                 <i class="bi bi-clipboard-check"></i>
@@ -142,12 +152,10 @@
             </span>
 
             <a asp-controller="Reportes"
-   asp-action="Index">
-
-    <i class="bi bi-bar-chart"></i>
-    Reportes
-
-</a>
+               asp-action="Index">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
 
         </nav>
 
@@ -158,17 +166,20 @@
 
     </aside>
 
+    <!-- CONTENIDO PRINCIPAL -->
+
     <div class="main-wrapper">
 
-        <header class="topbar">
+        <header class="topbar d-none d-lg-flex">
 
-            <div>
-                <strong>Panel de administración</strong>
-            </div>
+            <strong>Panel de administración</strong>
 
             <div class="user-info">
+
                 <i class="bi bi-person-circle"></i>
+
                 TecnoFix
+
             </div>
 
         </header>
@@ -181,8 +192,8 @@
 
         <footer class="app-footer">
 
-            © 2026 TecnoFix |
-            Desarrollado por Tech Solutions
+            © 2026 TecnoFix —
+            Tech Solutions
 
         </footer>
 
@@ -193,8 +204,9 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
     </script>
 
-    <script src="~/js/site.js" asp-append-version="true">
-</script>
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

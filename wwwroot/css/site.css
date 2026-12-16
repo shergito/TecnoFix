@@ -1,17 +1,31 @@
+
+/* ====================================
+   TECNOFIX - DISENO RESPONSIVO
+==================================== */
+
 :root {
     --primary: #2563eb;
-    --sidebar: #0f2037;
+    --primary-dark: #1d4ed8;
+    --sidebar: #102039;
     --background: #f1f5f9;
     --text: #1e293b;
     --muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-width: 250px;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
     background: var(--background);
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
@@ -25,29 +39,29 @@ body {
     top: 0;
     left: 0;
     bottom: 0;
-    width: 250px;
+    width: var(--sidebar-width);
     background: var(--sidebar);
     color: white;
     padding: 25px 18px;
-    display: flex;
     flex-direction: column;
     overflow-y: auto;
+    z-index: 1030;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 35px;
 }
 
 .brand i {
-    font-size: 36px;
+    font-size: 35px;
     color: #60a5fa;
 }
 
 .brand h2 {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 700;
     margin: 0;
 }
@@ -58,9 +72,8 @@ body {
 
 .menu-title {
     font-size: 11px;
-    color: #94a3b8;
     letter-spacing: 1px;
-    margin-bottom: 15px;
+    color: #94a3b8;
 }
 
 .sidebar-menu {
@@ -71,13 +84,14 @@ body {
 
 .sidebar-menu a,
 .menu-disabled {
-    padding: 13px 15px;
-    border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 12px;
-    text-decoration: none;
+    border-radius: 9px;
+    padding: 14px;
     color: #e2e8f0;
+    text-decoration: none;
+    transition: background 0.2s;
 }
 
 .sidebar-menu a:hover {
@@ -86,7 +100,7 @@ body {
 }
 
 .sidebar-menu i {
-    font-size: 18px;
+    font-size: 19px;
 }
 
 .menu-disabled {
@@ -102,23 +116,55 @@ body {
     color: #94a3b8;
 }
 
-/* CONTENIDO PRINCIPAL */
+/* MENU MOVIL */
+
+.mobile-navbar {
+    background: var(--sidebar);
+    padding: 12px 8px;
+}
+
+.mobile-navbar .navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mobile-navbar .navbar-brand i {
+    color: #60a5fa;
+    margin-right: 5px;
+}
+
+.mobile-navbar .nav-link {
+    color: #ffffff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 3px 0;
+}
+
+.mobile-navbar .nav-link:hover {
+    background: var(--primary);
+}
+
+.mobile-navbar .nav-link i {
+    margin-right: 10px;
+}
+
+/* CONTENEDOR PRINCIPAL */
 
 .main-wrapper {
-    margin-left: 250px;
+    margin-left: var(--sidebar-width);
     min-height: 100vh;
+    min-width: 0;
     display: flex;
     flex-direction: column;
 }
 
 .topbar {
-    background: white;
     min-height: 70px;
-    padding: 18px 30px;
-    display: flex;
+    background: #ffffff;
+    padding: 15px 30px;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
 }
 
 .user-info {
@@ -128,65 +174,76 @@ body {
 }
 
 .user-info i {
-    font-size: 25px;
     color: var(--primary);
+    font-size: 25px;
 }
 
 .main-content {
-    padding: 30px;
     flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 30px;
 }
+
+/* ENCABEZADOS */
 
 .page-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
 .page-heading h1 {
-    font-size: 28px;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
     font-weight: 700;
     margin-bottom: 6px;
 }
 
 .page-heading p {
     color: var(--muted);
-    margin: 0;
+    margin-bottom: 0;
 }
 
 /* TARJETAS */
 
-.panel-card {
+.card,
+.panel-card,
+.stat-card {
+    min-width: 0;
+    max-width: 100%;
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.panel-card,
+.stat-card {
+    padding: 22px;
 }
 
 .form-card {
-    max-width: 750px;
+    width: 100%;
+    max-width: 850px;
 }
 
 .stat-card {
-    background: white;
-    border-radius: 12px;
-    padding: 22px;
-    border: 1px solid #e2e8f0;
     height: 100%;
 }
 
 .stat-card i {
-    color: var(--primary);
     font-size: 28px;
+    color: var(--primary);
 }
 
 .stat-card h2 {
-    font-size: 34px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 700;
-    margin-top: 15px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
 }
 
 .stat-card p {
@@ -194,79 +251,7 @@ body {
     margin-bottom: 0;
 }
 
-/* TABLAS Y FORMULARIOS */
-
-.table thead th {
-    background: #f8fafc;
-    color: #475569;
-    padding: 15px;
-    font-size: 13px;
-}
-
-.table td {
-    padding: 15px;
-}
-
-.form-label {
-    font-weight: 600;
-}
-
-.form-control {
-    border-radius: 7px;
-    padding: 11px 14px;
-    border-color: #cbd5e1;
-}
-
-.btn {
-    padding: 10px 18px;
-    border-radius: 7px;
-}
-
-.btn-primary {
-    background: var(--primary);
-    border-color: var(--primary);
-}
-
-/* PIE DE PAGINA */
-
-.app-footer {
-    text-align: center;
-    padding: 20px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* DISENO RESPONSIVO */
-
-@media (max-width: 768px) {
-
-    .sidebar {
-        position: relative;
-        width: 100%;
-    }
-
-    .main-wrapper {
-        margin-left: 0;
-    }
-
-    .main-content {
-        padding: 15px;
-    }
-
-    .page-heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .topbar {
-        padding: 15px;
-    }
-
-}
-/* =====================================
-   ACTIVIDAD 8 - FORMULARIOS RESPONSIVOS
-   TECNOFIX
-===================================== */
+/* FORMULARIOS */
 
 .form-section-title {
     color: #1e3a5f;
@@ -274,36 +259,42 @@ body {
     font-weight: 600;
     padding-bottom: 12px;
     margin-bottom: 18px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
 }
 
 .form-section-title i {
-    color: #2563eb;
-    margin-right: 8px;
+    color: var(--primary);
+    margin-right: 7px;
 }
 
 .form-label {
-    font-weight: 600;
     color: #334155;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 7px;
 }
 
 .form-control,
 .form-select {
+    width: 100%;
+    min-width: 0;
     min-height: 46px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
     padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px
-        rgba(37, 99, 235, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
 }
 
-/* Validacion de errores */
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* VALIDACIONES */
 
 .input-validation-error {
     border-color: #dc3545 !important;
@@ -311,76 +302,147 @@ body {
 }
 
 .field-validation-error {
-    color: #dc3545;
-    font-size: 0.85rem;
     display: block;
     margin-top: 5px;
+    font-size: 0.85rem;
+    color: #dc3545;
 }
 
-.validation-summary-valid,
-.field-validation-valid {
+.field-validation-valid,
+.validation-summary-valid {
     display: none;
 }
 
-/* Tarjetas */
-
-.card {
-    border-radius: 14px;
-}
-
-.page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.page-heading h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-/* Botones */
+/* BOTONES */
 
 .btn {
+    padding: 11px 17px;
     border-radius: 8px;
-    padding: 10px 18px;
+    font-weight: 500;
 }
 
 .btn-primary {
-    background-color: #2563eb;
-    border-color: #2563eb;
+    background-color: var(--primary);
+    border-color: var(--primary);
 }
 
 .btn-primary:hover {
-    background-color: #1d4ed8;
-    border-color: #1d4ed8;
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
-.table th {
+/* TABLAS RESPONSIVAS */
+
+.table-responsive {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.table thead th {
+    padding: 14px;
+    background-color: #f8fafc;
+    color: #475569;
     white-space: nowrap;
 }
 
 .table td {
+    padding: 14px;
     vertical-align: middle;
+    overflow-wrap: anywhere;
 }
 
-/* Dispositivos moviles */
+/* PAGINACION */
+
+.pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* IMAGENES */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* PIE DE PAGINA */
+
+.app-footer {
+    padding: 20px 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ====================================
+   TABLETS Y PANTALLAS PEQUENAS
+==================================== */
+
+@media (max-width: 991.98px) {
+
+    .sidebar {
+        display: none !important;
+    }
+
+    .main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+        min-height: calc(100vh - 65px);
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0 !important;
+        padding: 20px;
+    }
+
+    .topbar {
+        display: none !important;
+    }
+
+}
+
+/* ====================================
+   CELULARES
+==================================== */
 
 @media (max-width: 767.98px) {
+
+    .main-content {
+        padding: 15px 12px;
+    }
 
     .page-heading {
         flex-direction: column;
         align-items: stretch;
+        margin-bottom: 20px;
+        gap: 12px;
     }
 
     .page-heading h1 {
-        font-size: 1.4rem;
+        font-size: 1.45rem;
     }
 
-    .page-heading .btn {
+    .page-heading > .btn {
         width: 100%;
+    }
+
+    .panel-card,
+    .stat-card,
+    .card-body {
+        padding: 16px;
+    }
+
+    .form-card {
+        max-width: 100%;
     }
 
     .form-control,
@@ -389,11 +451,65 @@ body {
         min-height: 48px;
     }
 
+    .form-label {
+        font-size: 14px;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
     .card {
         border-radius: 10px;
     }
 
     .table {
-        font-size: 0.85rem;
+        font-size: 13px;
     }
+
+    .table th,
+    .table td {
+        padding: 10px;
+    }
+
+    .table-responsive .table {
+        min-width: 600px;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+
+    .app-footer {
+        font-size: 12px;
+    }
+
 }
+
+/* CELULARES MUY PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding: 12px 8px;
+    }
+
+    .panel-card,
+    .stat-card,
+    .card-body {
+        padding: 12px;
+    }
+
+    .page-heading h1 {
+        font-size: 1.3rem;
+    }
+
+}
+
