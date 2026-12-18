@@ -3,158 +3,212 @@
 @{
     ViewData["Title"] = "Reportes";
 
-    var totalOrdenes =
-        Model.Resumen.Sum(r => r.Cantidad);
-
-    var totalImportes =
-        Model.Resumen
-            .Where(r => r.Estado !=
-                TecnoFix.Models.EstadoOrden.Cancelado)
-            .Sum(r => r.Total);
-
-    var totalEntregado =
-        Model.Resumen
-            .Where(r => r.Estado ==
-                TecnoFix.Models.EstadoOrden.Entregado)
-            .Sum(r => r.Total);
+    var totalOrdenes = Model.Resumen.Sum(x => x.Cantidad);
+    var totalIngresosEstimados = Model.Resumen.Sum(x => x.Total);
+    var totalPendientes = Model.ClientesPendientes.Count;
 }
 
-<div class="page-heading">
-    <div>
-        <h1>Reportes y estadísticas</h1>
-        <p>Información de las órdenes de servicio.</p>
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            Reportes de servicios
+        </h2>
+
+        <p class="text-muted">
+            Resumen de operaciones y órdenes pendientes de TecnoFix.
+        </p>
     </div>
-</div>
 
-<div class="row g-4 mb-4">
+    <!-- Tarjetas de estadísticas -->
+    <div class="row g-3 mb-4">
 
-    <div class="col-md-4">
-        <div class="stat-card">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Total de órdenes
+                    </h6>
 
-            <i class="bi bi-clipboard-check"></i>
-
-            <h2>@totalOrdenes</h2>
-
-            <p>Total de órdenes</p>
-
+                    <h2 class="fw-bold text-primary">
+                        @totalOrdenes
+                    </h2>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="stat-card">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Importe total de órdenes
+                    </h6>
 
-            <i class="bi bi-cash-stack"></i>
-
-            <h2>Bs. @totalImportes.ToString("N2")</h2>
-
-            <p>Valor de órdenes no canceladas</p>
-
+                    <h2 class="fw-bold text-success">
+                        Bs. @totalIngresosEstimados.ToString("N2")
+                    </h2>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="stat-card">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Órdenes pendientes
+                    </h6>
 
-            <i class="bi bi-check-circle"></i>
-
-            <h2>Bs. @totalEntregado.ToString("N2")</h2>
-
-            <p>Valor de órdenes entregadas</p>
-
+                    <h2 class="fw-bold text-warning">
+                        @totalPendientes
+                    </h2>
+                </div>
+            </div>
         </div>
-    </div>
-
-</div>
-
-<div class="panel-card mb-4">
-
-    <h4>Resumen por estado de reparación</h4>
-
-    <div class="table-responsive">
-
-        <table class="table table-hover">
-
-            <thead>
-                <tr>
-                    <th>Estado</th>
-                    <th>Cantidad</th>
-                    <th>Total (Bs)</th>
-                    <th>Promedio (Bs)</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                @foreach (var item in Model.Resumen)
-                {
-                    <tr>
-                        <td>@item.Estado</td>
-                        <td>@item.Cantidad</td>
-                        <td>@item.Total.ToString("N2")</td>
-                        <td>@item.Promedio.ToString("N2")</td>
-                    </tr>
-                }
-
-            </tbody>
-
-        </table>
 
     </div>
 
-</div>
+    <!-- Resumen de órdenes por estado -->
+    <div class="card shadow-sm border-0 mb-4">
 
-<div class="panel-card">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                Resumen de órdenes por estado
+            </h5>
+        </div>
 
-    <h4>Clientes con reparaciones pendientes</h4>
+        <div class="card-body">
 
-    <div class="table-responsive">
+            <div class="table-responsive">
 
-        <table class="table table-hover">
+                <table class="table table-hover align-middle">
 
-            <thead>
-                <tr>
-                    <th>Cliente</th>
-                    <th>Equipo</th>
-                    <th>Marca</th>
-                    <th>Problema</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Estado</th>
+                            <th>Cantidad</th>
+                            <th>Importe total</th>
+                            <th>Promedio</th>
+                        </tr>
+                    </thead>
 
-            <tbody>
+                    <tbody>
 
-                @foreach (var cliente in Model.ClientesPendientes)
-                {
-                    @foreach (var equipo in cliente.Equipos)
-                    {
-                        @foreach (var orden in equipo.Ordenes)
+                        @if (Model.Resumen.Any())
+                        {
+                            foreach (var item in Model.Resumen)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            @item.Estado
+                                        </span>
+                                    </td>
+
+                                    <td>@item.Cantidad</td>
+
+                                    <td>
+                                        Bs. @item.Total.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        Bs. @item.Promedio.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
                         {
                             <tr>
-                                <td>@cliente.Nombre</td>
-                                <td>@equipo.Tipo</td>
-                                <td>@equipo.Marca</td>
-                                <td>@orden.ProblemaReportado</td>
-                                <td>
-                                    Bs. @orden.Total.ToString("N2")
+                                <td colspan="4"
+                                    class="text-center text-muted py-4">
+                                    No existen órdenes registradas.
                                 </td>
                             </tr>
                         }
-                    }
-                }
 
-                @if (!Model.ClientesPendientes.Any())
-                {
-                    <tr>
-                        <td colspan="5"
-                            class="text-center text-muted">
-                            No existen órdenes pendientes.
-                        </td>
-                    </tr>
-                }
+                    </tbody>
 
-            </tbody>
+                </table>
 
-        </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Lista de órdenes pendientes -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                Órdenes de servicio pendientes
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Equipo</th>
+                            <th>Marca</th>
+                            <th>Problema reportado</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.ClientesPendientes.Any())
+                        {
+                            foreach (var orden in Model.ClientesPendientes)
+                            {
+                                <tr>
+
+                                    <td>@orden.Cliente</td>
+
+                                    <td>@orden.Equipo</td>
+
+                                    <td>@orden.Marca</td>
+
+                                    <td>@orden.Problema</td>
+
+                                    <td>
+                                        Bs. @orden.Total.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-warning text-dark">
+                                            Pendiente
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+                                    No existen órdenes pendientes.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
 
     </div>
 

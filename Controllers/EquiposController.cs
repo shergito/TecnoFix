@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
+using TecnoFix.ViewModels;
 
 namespace TecnoFix.Controllers;
 
@@ -119,4 +120,4 @@ public class EquiposController : Controller
             "Nombre",
             seleccionado);
     }
-}
+} 

@@ -1,88 +1,116 @@
-@model TecnoFix.Models.Cliente
+
+@model TecnoFix.ViewModels.ClienteCreateViewModel
 
 @{
-    ViewData["Title"] = "Nuevo cliente";
+    ViewData["Title"] = "Registrar cliente";
 }
 
 <div class="page-heading">
     <div>
-        <h1>Registrar cliente</h1>
-        <p>Completa los datos del nuevo cliente.</p>
+        <h1>Registrar nuevo cliente</h1>
+        <p>Complete los datos personales y de contacto.</p>
     </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+        Volver al listado
+    </a>
 </div>
 
 <div class="panel-card form-card">
 
-    <form asp-action="Create" method="post">
+    <form asp-action="Create" method="post" novalidate>
 
         <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+             class="text-danger mb-3"></div>
 
-        <div class="mb-3">
-            <label asp-for="Nombre"
-                   class="form-label">
-                Nombre completo
-            </label>
+        <h5 class="form-section-title">
+            <i class="bi bi-person-circle"></i>
+            Información del cliente
+        </h5>
 
-            <input asp-for="Nombre"
-                   class="form-control"
-                   placeholder="Ej. Carlos Pérez" />
+        <div class="row g-3">
 
-            <span asp-validation-for="Nombre"
-                  class="text-danger"></span>
+            <div class="col-12 col-md-6">
+
+                <label asp-for="Nombre"
+                       class="form-label"></label>
+
+                <span class="text-danger">*</span>
+
+                <input asp-for="Nombre"
+                       class="form-control"
+                       placeholder="Ej. Carlos Pérez" />
+
+                <span asp-validation-for="Nombre"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <label asp-for="Telefono"
+                       class="form-label"></label>
+
+                <span class="text-danger">*</span>
+
+                <input asp-for="Telefono"
+                       type="tel"
+                       inputmode="numeric"
+                       class="form-control"
+                       placeholder="Ej. 72900001" />
+
+                <span asp-validation-for="Telefono"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-12">
+
+                <label asp-for="Correo"
+                       class="form-label"></label>
+
+                <input asp-for="Correo"
+                       class="form-control"
+                       placeholder="cliente@example.com" />
+
+                <span asp-validation-for="Correo"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-12">
+
+                <label asp-for="Direccion"
+                       class="form-label"></label>
+
+                <textarea asp-for="Direccion"
+                          class="form-control"
+                          rows="3"></textarea>
+
+                <span asp-validation-for="Direccion"
+                      class="text-danger"></span>
+
+            </div>
+
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Telefono"
-                   class="form-label">
-                Teléfono
-            </label>
+        <hr class="my-4" />
 
-            <input asp-for="Telefono"
-                   class="form-control"
-                   placeholder="Ej. 72900001" />
+        <div class="form-actions d-grid d-md-flex
+                    justify-content-md-end gap-2">
 
-            <span asp-validation-for="Telefono"
-                  class="text-danger"></span>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i>
+                Guardar cliente
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Cancelar
+            </a>
+
         </div>
-
-        <div class="mb-3">
-            <label asp-for="Correo"
-                   class="form-label">
-                Correo electrónico
-            </label>
-
-            <input asp-for="Correo"
-                   class="form-control"
-                   placeholder="cliente@ejemplo.com" />
-
-            <span asp-validation-for="Correo"
-                  class="text-danger"></span>
-        </div>
-
-        <div class="mb-4">
-            <label asp-for="Direccion"
-                   class="form-label">
-                Dirección
-            </label>
-
-            <input asp-for="Direccion"
-                   class="form-control"
-                   placeholder="Barrio o domicilio" />
-
-            <span asp-validation-for="Direccion"
-                  class="text-danger"></span>
-        </div>
-
-        <button type="submit"
-                class="btn btn-primary">
-            Guardar cliente
-        </button>
-
-        <a asp-action="Index"
-           class="btn btn-outline-secondary">
-            Cancelar
-        </a>
 
     </form>
 

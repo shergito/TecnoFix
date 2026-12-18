@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
+using TecnoFix.ViewModels;
 
 namespace TecnoFix.Controllers;
 
@@ -14,44 +15,64 @@ public class ClientesController : Controller
         _repository = repository;
     }
 
-    // READ: Listar clientes
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         var clientes = await _repository.GetAllAsync();
 
-        return View(clientes);
+        var lista = clientes.Select(c => new ClienteListadoDto
+        {
+            Id = c.Id,
+            Nombre = c.Nombre,
+            Telefono = c.Telefono,
+            Correo = c.Correo,
+            Direccion = c.Direccion
+        }).ToList();
+
+        return View(lista);
     }
 
-    // CREATE: Mostrar formulario
     [HttpGet]
     public IActionResult Create()
     {
-        return View();
+        return View(new ClienteCreateViewModel());
     }
 
-    // CREATE: Guardar cliente
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("Nombre,Telefono,Correo,Direccion")]
-        Cliente cliente)
+        ClienteCreateViewModel vm)
     {
-        if (ModelState.IsValid)
+        // Validacion del servidor
+
+        if (!ModelState.IsValid)
         {
-            await _repository.AddAsync(cliente);
-
-            if (await _repository.SaveChangesAsync())
-            {
-                TempData["Mensaje"] =
-                    "Cliente registrado correctamente.";
-
-                return RedirectToAction(nameof(Index));
-            }
-
-            ModelState.AddModelError(
-                "", "No se pudo guardar el cliente.");
+            return View(vm);
         }
 
-        return View(cliente);
+        // Mapeo manual: ViewModel a entidad
+
+        var cliente = new Cliente
+        {
+            Nombre = vm.Nombre.Trim(),
+            Telefono = vm.Telefono.Trim(),
+            Correo = vm.Correo?.Trim(),
+            Direccion = vm.Direccion?.Trim()
+        };
+
+        await _repository.AddAsync(cliente);
+
+        if (await _repository.SaveChangesAsync())
+        {
+            TempData["Mensaje"] =
+                "Cliente registrado correctamente.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        ModelState.AddModelError(
+            "", "No se pudo registrar el cliente.");
+
+        return View(vm);
     }
 }

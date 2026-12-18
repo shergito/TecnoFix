@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
+using TecnoFix.ViewModels;
 
 namespace TecnoFix.Controllers;
 
@@ -14,8 +15,7 @@ public class ServiciosController : Controller
         _repository = repository;
     }
 
-    // Listado con filtros avanzados
-
+    [HttpGet]
     public async Task<IActionResult> Index(
         ServicioFiltroViewModel filtro)
     {
@@ -45,34 +45,62 @@ public class ServiciosController : Controller
         return View(resultado);
     }
 
+    // Mostrar formulario
+
     [HttpGet]
     public IActionResult Create()
     {
-        return View(new Servicio());
+        return View(new ServicioCreateViewModel());
     }
+
+    // Procesar formulario protegido
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("Nombre,Descripcion,Precio,Activo")]
-        Servicio servicio)
+        ServicioCreateViewModel vm)
     {
-        if (ModelState.IsValid)
+        // Validacion de precision financiera
+
+        if (vm.Precio.HasValue &&
+            decimal.Round(vm.Precio.Value, 2)
+            != vm.Precio.Value)
         {
-            await _repository.AddAsync(servicio);
-
-            if (await _repository.SaveChangesAsync())
-            {
-                TempData["Mensaje"] =
-                    "Servicio registrado correctamente.";
-
-                return RedirectToAction(nameof(Index));
-            }
-
             ModelState.AddModelError(
-                "", "No se pudo guardar el servicio.");
+                nameof(vm.Precio),
+                "El precio solo puede tener dos decimales.");
         }
 
-        return View(servicio);
+        // Si hay errores, volver al formulario
+
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+
+        // Mapeo manual a la entidad real
+
+        var servicio = new Servicio
+        {
+            Nombre = vm.Nombre.Trim(),
+            Descripcion = vm.Descripcion?.Trim(),
+            Precio = vm.Precio!.Value,
+            Activo = vm.Activo
+        };
+
+        await _repository.AddAsync(servicio);
+
+        if (await _repository.SaveChangesAsync())
+        {
+            TempData["Mensaje"] =
+                "Servicio registrado correctamente.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        ModelState.AddModelError(
+            "", "No se pudo registrar el servicio.");
+
+        return View(vm);
     }
 }

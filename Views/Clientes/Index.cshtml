@@ -1,4 +1,4 @@
-@model IEnumerable<TecnoFix.Models.Cliente>
+@model IEnumerable<TecnoFix.ViewModels.ClienteListadoDto>
 
 @{
     ViewData["Title"] = "Clientes";
@@ -15,7 +15,7 @@
     </a>
 </div>
 
-@if (TempData["Mensaje"] != null)
+<partial name="_MensajeEstado" />
 {
     <div class="alert alert-success">
         @TempData["Mensaje"]

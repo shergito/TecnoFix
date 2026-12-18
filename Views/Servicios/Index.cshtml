@@ -1,4 +1,4 @@
-@model TecnoFix.Models.ServicioFiltroViewModel
+@model TecnoFix.ViewModels.ServicioFiltroViewModel
 
 @{
     ViewData["Title"] = "Servicios tecnicos";
@@ -16,7 +16,7 @@
     </a>
 </div>
 
-@if (TempData["Mensaje"] != null)
+<partial name="_MensajeEstado" />
 {
     <div class="alert alert-success">
         @TempData["Mensaje"]

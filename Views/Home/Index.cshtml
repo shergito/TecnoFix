@@ -16,55 +16,61 @@
 
 </div>
 
-<div class="row g-4 mb-4">
+<div class="row g-3 mb-4">
 
-    <div class="col-md-6 col-xl-3">
-        <div class="stat-card">
+    <div class="col-12 col-sm-6 col-xl-3">
 
-            <i class="bi bi-people"></i>
+        <partial name="_ResumenBox"
+                 model='new ResumenBoxViewModel
+                 {
+                     Titulo = "Clientes registrados",
+                     Valor = Model.TotalClientes.ToString(),
+                     Icono = "bi-people",
+                     Color = "primary"
+                 }' />
 
-            <h2>@Model.TotalClientes</h2>
-
-            <p>Clientes registrados</p>
-
-        </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="stat-card">
+    <div class="col-12 col-sm-6 col-xl-3">
 
-            <i class="bi bi-tools"></i>
+        <partial name="_ResumenBox"
+                 model='new ResumenBoxViewModel
+                 {
+                     Titulo = "Servicios activos",
+                     Valor = Model.TotalServicios.ToString(),
+                     Icono = "bi-tools",
+                     Color = "success"
+                 }' />
 
-            <h2>@Model.TotalServicios</h2>
-
-            <p>Servicios activos</p>
-
-        </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="stat-card">
+    <div class="col-12 col-sm-6 col-xl-3">
 
-            <i class="bi bi-laptop"></i>
+        <partial name="_ResumenBox"
+                 model='new ResumenBoxViewModel
+                 {
+                     Titulo = "Equipos registrados",
+                     Valor = Model.TotalEquipos.ToString(),
+                     Icono = "bi-laptop",
+                     Color = "info"
+                 }' />
 
-            <h2>@Model.TotalEquipos</h2>
-
-            <p>Equipos registrados</p>
-
-        </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="stat-card">
+    <div class="col-12 col-sm-6 col-xl-3">
 
-            <i class="bi bi-clipboard-check"></i>
+        <partial name="_ResumenBox"
+                 model='new ResumenBoxViewModel
+                 {
+                     Titulo = "Órdenes de servicio",
+                     Valor = Model.TotalOrdenes.ToString(),
+                     Icono = "bi-clipboard-check",
+                     Color = "warning"
+                 }' />
 
-            <h2>@Model.TotalOrdenes</h2>
-
-            <p>Órdenes de servicio</p>
-
-        </div>
     </div>
+
+</div>
 
 </div>
 

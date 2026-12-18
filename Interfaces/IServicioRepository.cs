@@ -1,4 +1,5 @@
 using TecnoFix.Models;
+using TecnoFix.ViewModels;
 
 namespace TecnoFix.Interfaces;
 
