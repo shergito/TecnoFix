@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
@@ -9,13 +10,18 @@ namespace TecnoFix.Controllers;
 public class ReportesController : Controller
 {
     private readonly IReporteRepository _repository;
+    private readonly IReportService _reportService;
 
-    public ReportesController(IReporteRepository repository)
+    public ReportesController(
+        IReporteRepository repository,
+        IReportService reportService)
     {
         _repository = repository;
+        _reportService = reportService;
     }
 
     [HttpGet]
+    [Authorize(Policy = "SoloAdmin")]
     public async Task<IActionResult> Index()
     {
         // Obtener el resumen de las órdenes
@@ -48,5 +54,34 @@ public class ReportesController : Controller
         };
 
         return View(modelo);
+    }
+
+    [HttpGet]
+    [Authorize(Policy = "SoloAdmin")]
+    public async Task<IActionResult> DescargarExcel()
+    {
+        var ordenes = await _repository.ObtenerOrdenesParaReporteAsync();
+        var contenido = _reportService.GenerarExcelOrdenes(ordenes);
+        return File(
+            contenido,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            $"Reporte_TecnoFix_{DateTime.Now:yyyyMMdd}.xlsx");
+    }
+
+    [HttpGet]
+    [Authorize(Policy = "SoloAdmin")]
+    public async Task<IActionResult> DescargarPdf()
+    {
+        var ordenes = await _repository.ObtenerOrdenesParaReporteAsync();
+        var contenido = _reportService.GenerarPdfOrdenes(ordenes);
+        return File(contenido, "application/pdf", $"Reporte_TecnoFix_{DateTime.Now:yyyyMMdd}.pdf");
+    }
+
+    [HttpGet("/api/reportes/datos-grafico")]
+    [Authorize(Roles = "Admin,Usuario")]
+    public async Task<IActionResult> DatosGrafico()
+    {
+        var datos = await _repository.ObtenerDatosGraficoAsync();
+        return Ok(datos);
     }
 }

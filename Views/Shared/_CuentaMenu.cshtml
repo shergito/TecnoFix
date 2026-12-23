@@ -1,0 +1,17 @@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="small text-break">@User.Identity.Name</span>
+        <span class="badge bg-secondary">@(User.IsInRole("Admin") ? "Admin" : User.IsInRole("Usuario") ? "Usuario" : "Sin rol")</span>
+        <form asp-controller="Cuenta" asp-action="Logout" method="post" class="m-0">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesión</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="d-flex gap-2">
+        <a asp-controller="Cuenta" asp-action="Login" class="btn btn-primary btn-sm">Iniciar sesión</a>
+        <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-outline-primary btn-sm">Registrarse</a>
+    </div>
+}

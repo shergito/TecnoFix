@@ -3,8 +3,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
 using TecnoFix.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TecnoFix.Controllers;
+
+[Authorize(Roles = "Admin,Usuario")]
 
 public class EquiposController : Controller
 {
@@ -25,6 +28,7 @@ public class EquiposController : Controller
     // GET: Equipos
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Index()
     {
         var lista = await _equipos

@@ -2,8 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
 using TecnoFix.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TecnoFix.Controllers;
+
+[Authorize(Roles = "Admin,Usuario")]
 
 public class ServiciosController : Controller
 {
@@ -16,6 +19,7 @@ public class ServiciosController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Index(
         ServicioFiltroViewModel filtro)
     {

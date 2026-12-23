@@ -2,8 +2,11 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using TecnoFix.Interfaces;
 using TecnoFix.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TecnoFix.Controllers;
+
+[Authorize(Roles = "Admin,Usuario")]
 
 public class HomeController : Controller
 {

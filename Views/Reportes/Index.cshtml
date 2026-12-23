@@ -12,13 +12,22 @@
 
     <!-- Encabezado -->
     <div class="mb-4">
-        <h2 class="fw-bold">
-            Reportes de servicios
-        </h2>
-
-        <p class="text-muted">
-            Resumen de operaciones y órdenes pendientes de TecnoFix.
-        </p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="fw-bold">Reportes de servicios</h2>
+                <p class="text-muted mb-0">
+                    Resumen de operaciones y órdenes pendientes de TecnoFix.
+                </p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="DescargarPdf" class="btn btn-danger">
+                    <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+                </a>
+                <a asp-action="DescargarExcel" class="btn btn-success">
+                    <i class="bi bi-file-earmark-excel"></i> Descargar Excel
+                </a>
+            </div>
+        </div>
     </div>
 
     <!-- Tarjetas de estadísticas -->

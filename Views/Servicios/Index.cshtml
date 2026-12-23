@@ -231,3 +231,11 @@
     </nav>
 
 </div>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-controller="Servicios"
+       asp-action="Create"
+       class="btn btn-primary">
+        Nuevo servicio
+    </a>
+}
